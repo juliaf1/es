@@ -1,0 +1,10 @@
+<div>
+  <p *ngIf="status === 'error'">Unable to start WhatsApp signup: missing invitation link parameter.</p>
+
+  <p *ngIf="status === 'connected'">WhatsApp signup flow completed.</p>
+
+  <ng-container *ngIf="status === 'cancelled'">
+    <p>Setup was cancelled{{ cancelledStep ? ' at step: ' + cancelledStep : '' }}.</p>
+    <button (click)="launchWhatsAppSignup()">Start again</button>
+  </ng-container>
+</div>
