@@ -111,7 +111,7 @@ export class ConnectWhatsappComponent implements OnInit, OnDestroy {
           config_id: environment.fbConfigId,
           response_type: 'code',
           override_default_response_type: true,
-          invitation_nonce: this.invitationNonce,
+          extra_param_1: this.invitationNonce,
           extras: {
             version: 'v3',
             setup: {},
