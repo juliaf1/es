@@ -1,6 +1,5 @@
 export const environment = {
   production: false,
-  fbAppId: '',
-  fbConfigId: '',
-  fbSolutionId: '',
+  fbAppId: '9873433',
+  fbConfigId: '2938433473'
 };

@@ -1,10 +1,33 @@
-<div>
-  <p *ngIf="status === 'error'">Unable to start WhatsApp signup: missing invitation link parameter.</p>
+<div class="wa-signup">
+  <div class="status-page status-page--idle" *ngIf="status() === 'idle'">
+    <h1 class="status-page__title">Connect WhatsApp</h1>
+    <p class="status-page__message">Connect your WhatsApp Business account to get started.</p>
+    <button
+      class="status-page__action"
+      type="button"
+      [disabled]="!sdkReady() || loginInProgress()"
+      (click)="launchWhatsAppSignup()"
+    >
+      {{ !sdkReady() ? 'Loading…' : loginInProgress() ? 'Connecting…' : 'Connect WhatsApp' }}
+    </button>
+  </div>
 
-  <p *ngIf="status === 'connected'">WhatsApp signup flow completed.</p>
+  <div class="status-page status-page--error" *ngIf="status() === 'error'">
+    <div class="status-page__icon" aria-hidden="true">!</div>
+    <h1 class="status-page__title">Unable to start signup</h1>
+    <p class="status-page__message">{{ errorMessage() || 'Something went wrong. Please try again.' }}</p>
+  </div>
 
-  <ng-container *ngIf="status === 'cancelled'">
-    <p>Setup was cancelled{{ cancelledStep ? ' at step: ' + cancelledStep : '' }}.</p>
-    <button (click)="launchWhatsAppSignup()">Start again</button>
-  </ng-container>
+  <div class="status-page status-page--connected" *ngIf="status() === 'connected'">
+    <div class="status-page__icon" aria-hidden="true">✓</div>
+    <h1 class="status-page__title">WhatsApp connected</h1>
+    <p class="status-page__message">Signup flow completed successfully.</p>
+  </div>
+
+  <div class="status-page status-page--cancelled" *ngIf="status() === 'cancelled'">
+    <div class="status-page__icon" aria-hidden="true">⏸</div>
+    <h1 class="status-page__title">Setup cancelled</h1>
+    <p class="status-page__message">{{ cancelledStep() ? 'Cancelled at step: ' + cancelledStep() : 'The signup process was cancelled.' }}</p>
+    <button class="status-page__action" type="button" (click)="launchWhatsAppSignup()">Start again</button>
+  </div>
 </div>

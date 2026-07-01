@@ -1,0 +1,124 @@
+:host {
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+.wa-signup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  background-color: #fafaf8;
+}
+
+.status-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 420px;
+  padding: 48px 32px;
+  text-align: center;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background-color: #fff;
+}
+
+.status-page__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.status-page__title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.status-page__message {
+  margin: 0;
+  max-width: 320px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #5a5a5a;
+  line-height: 1.5;
+}
+
+.status-page__action {
+  margin-top: 24px;
+  padding: 9px 20px;
+  border: none;
+  border-radius: 6px;
+  background-color: #45403a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: #322e29;
+  }
+
+  &:disabled {
+    background-color: #b8b3aa;
+    cursor: not-allowed;
+  }
+}
+
+.status-page--idle {
+  border-color: #e5e2da;
+
+  .status-page__title {
+    color: #33312c;
+  }
+}
+
+.status-page--error {
+  border-color: #e8c4c0;
+
+  .status-page__icon {
+    background-color: #fbf0ef;
+    color: #9a4a3f;
+  }
+
+  .status-page__title {
+    color: #9a4a3f;
+  }
+}
+
+.status-page--connected {
+  border-color: #c9dac9;
+
+  .status-page__icon {
+    background-color: #f1f5f1;
+    color: #3f6b4a;
+  }
+
+  .status-page__title {
+    color: #3f6b4a;
+  }
+}
+
+.status-page--cancelled {
+  border-color: #ded8c8;
+
+  .status-page__icon {
+    background-color: #f7f5f0;
+    color: #8a7a4a;
+  }
+
+  .status-page__title {
+    color: #8a7a4a;
+  }
+}
